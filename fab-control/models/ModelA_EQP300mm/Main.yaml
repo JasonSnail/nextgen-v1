@@ -1,0 +1,23 @@
+scenario: Main
+steps:
+  - CheckPort:
+      type: internal
+      condition: "ctx.GetVar[bool](\"PortReady\") == true"
+      next: Clamp
+  - Clamp:
+      type: activity
+      activity: "SECS.Clamp"
+      onSuccess: VerifyFoup
+      onFailure: Error
+  - VerifyFoup:
+      type: activity
+      activity: "Legacy.VerifyFoup"
+      onSuccess: LoadRecipe
+  - LoadRecipe:
+      type: activity
+      activity: "SECS.LoadRecipe"
+      onSuccess: Done
+  - Done:
+      type: terminal
+  - Error:
+      type: terminal

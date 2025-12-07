@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../kernel/Fab.FlowEngine/Fab.FlowEngine.csproj" />
+    <ProjectReference Include="../../kernel/Fab.ActivityCore/Fab.ActivityCore.csproj" />
+    <ProjectReference Include="../../kernel/Fab.EventRouter/Fab.EventRouter.csproj" />
+    <ProjectReference Include="../../kernel/Fab.Diagnostics/Fab.Diagnostics.csproj" />
+    <ProjectReference Include="../../common/Fab.NatsCommon/Fab.NatsCommon.csproj" />
+    <ProjectReference Include="../../legacy/Fab.LegacyFacade/Fab.LegacyFacade.csproj" />
+    <ProjectReference Include="../../models/ModelA_EQP300mm/ModelA_EQP300mm.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="AppConfig.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
